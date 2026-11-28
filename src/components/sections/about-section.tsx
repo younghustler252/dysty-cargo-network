@@ -1,3 +1,5 @@
+import { FallbackImage } from "@/components/ui/fallback-image";
+
 const pillars = [
     {
         number: "01",
@@ -47,12 +49,9 @@ export function AboutSection() {
 
                     <div className="about-visual-frame reveal-section">
                         <div className="about-visual-img-wrap">
-                            <img
+                            <FallbackImage
                                 alt="Large international container terminal and intermodal cargo infrastructure"
-                                loading="lazy"
-                                onError={(event) => {
-                                    event.currentTarget.src = "https://placehold.co/1200x900/071F43/FFFFFF?text=DYSTY+Terminal+Operations";
-                                }}
+                                fallbackSrc="https://placehold.co/1200x900/071F43/FFFFFF?text=DYSTY+Terminal+Operations"
                                 src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=85"
                             />
                         </div>
