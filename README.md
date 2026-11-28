@@ -49,7 +49,6 @@ src/
     shared/
       markup.tsx            # Temporary renderer for preserved original HTML
     site-shell.tsx          # Page composition only
-  app/globals.css           # Existing design system (kept global for now)
 public/js/dysty.js          # Existing interactions, estimator, tracking demo and 3D scenes
 docs/original-design.html  # Original supplied HTML reference
 ```
