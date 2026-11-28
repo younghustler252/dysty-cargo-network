@@ -93,10 +93,13 @@
         // Master Truck Group
         const truckGroup = new THREE.Group();
         const targetHeroX = window.innerWidth >= 1080 ? 2.25 : 0.25;
-        truckGroup.position.set(reducedMotion ? targetHeroX : -22, 0, 0);
+        // Keep scroll movement and the initial entrance on separate transforms.
+        // This prevents the two GSAP animations from fighting over one position.
+        truckGroup.position.set(targetHeroX, 0, 0);
         scene.add(truckGroup);
 
         const chassisGroup = new THREE.Group();
+        chassisGroup.position.x = reducedMotion ? 0 : -22;
         truckGroup.add(chassisGroup);
         const wheels = [];
 
@@ -312,17 +315,17 @@
               new THREE.Mesh(tireGeo, tireMat),
               new THREE.Mesh(rimGeo, xPos > 0 ? orangeBrandMat : navyCabMat)
             );
-            truckGroup.add(wheelGroup);
+            chassisGroup.add(wheelGroup);
             wheels.push(wheelGroup);
           });
         });
 
         // GSAP Entrance & Scroll Dispatch Animation
-        let prevTruckX = truckGroup.position.x;
+        let prevTruckX = truckGroup.position.x + chassisGroup.position.x;
         if (window.gsap && !reducedMotion) {
           const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
           tl.from('.hero-anim', { y: 26, opacity: 0, duration: 0.85, stagger: 0.1 })
-            .to(truckGroup.position, { x: targetHeroX, duration: 2.25, ease: 'power4.out' }, 0.1)
+            .to(chassisGroup.position, { x: 0, duration: 2.25, ease: 'power4.out' }, 0.1)
             .to(chassisGroup.rotation, { z: -0.028, duration: 0.42, ease: 'power2.in' }, 1.7)
             .to(chassisGroup.rotation, { z: 0.008, duration: 0.32, ease: 'power2.out' }, 2.12)
             .to(chassisGroup.rotation, { z: 0, duration: 0.4, ease: 'elastic.out(1, 0.5)' }, 2.44);
@@ -370,8 +373,9 @@
           requestAnimationFrame(animateHero);
           const t = clock.getElapsedTime();
 
-          const dx = truckGroup.position.x - prevTruckX;
-          prevTruckX = truckGroup.position.x;
+          const currentTruckX = truckGroup.position.x + chassisGroup.position.x;
+          const dx = currentTruckX - prevTruckX;
+          prevTruckX = currentTruckX;
           wheels.forEach((w) => {
             w.rotation.z -= dx * 1.9 + 0.012;
           });
