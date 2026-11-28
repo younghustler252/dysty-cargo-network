@@ -151,35 +151,42 @@
         stripeNavy.position.set(-1.55, 0.86, 0);
         fallbackGroup.add(stripeNavy);
 
-        // Crisp Canvas Texture with DYSTY Branding on Trailer Side
+        // Reuse the exact DYSTY wordmark geometry and typography from BrandLogo.
         const labelCanvas = document.createElement('canvas');
-        labelCanvas.width = 512;
-        labelCanvas.height = 160;
+        labelCanvas.width = 728;
+        labelCanvas.height = 224;
         const ctx = labelCanvas.getContext('2d');
-        // Draw the DYSTY brand mark as well as the wordmark so the trailer
-        // carries a recognisable company identity even before web fonts load.
         ctx.fillStyle = '#071F43';
         ctx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
-        ctx.fillStyle = '#F47721';
-        ctx.fillRect(22, 26, 42, 7);
-        ctx.fillRect(12, 39, 52, 7);
-        ctx.fillRect(28, 52, 36, 7);
-        ctx.beginPath();
-        ctx.moveTo(78, 24);
-        ctx.lineTo(100, 24);
-        ctx.lineTo(86, 61);
-        ctx.lineTo(66, 61);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'italic 800 76px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('DYSTY', 112, 91);
-        ctx.fillStyle = '#F47721';
-        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('CARGO NETWORK', 116, 126);
-        ctx.fillStyle = '#D9E3F2';
-        ctx.font = '500 14px Inter, sans-serif';
-        ctx.fillText('GLOBAL REACH. LOCAL DELIVERY.', 116, 147);
+
+        const logoSvg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 112">
+            <rect x="34" y="21" width="52" height="6.5" rx="3.25" fill="#F47721"/>
+            <rect x="14" y="32" width="68" height="6.5" rx="3.25" fill="#F47721"/>
+            <rect x="28" y="43" width="46" height="6.5" rx="3.25" fill="#F47721"/>
+            <path d="M74 21H92L80 49.5H64L74 21Z" fill="#F47721"/>
+            <path d="M104 8H156C184 8 201 23 197 46C193 68 171 80 142 80H108L115 62H143C161 62 174 55 177 43C180 31 170 24 152 24H99L104 8Z" fill="#FFFFFF"/>
+            <path d="M68 80C86 47 126 25 182 26C142 32 108 51 90 80H68Z" fill="#FFFFFF"/>
+            <path d="M94 80C111 53 142 34 185 28C152 38 128 56 116 80H94Z" fill="#F47721"/>
+            <g transform="translate(166 25)">
+              <polygon points="18,0 36,7 18,14 0,7" fill="#F47721"/>
+              <polygon points="14,1.5 22,4.6 18,6.2 10,3.1" fill="#FFFFFF"/>
+              <polygon points="0,9 17,15.5 17,33 0,26.5" fill="#F47721"/>
+              <polygon points="19,15.5 36,9 36,26.5 19,33" fill="#DF6612"/>
+            </g>
+            <text x="215" y="54" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-style="italic" font-weight="800" letter-spacing="1.5">DYSTY</text>
+            <polygon points="215,66 232,65 232,67" fill="#F47721"/>
+            <text x="237" y="69" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10.2" font-weight="700" letter-spacing="2.4">CARGO NETWORK</text>
+            <polygon points="354,66 337,65 337,67" fill="#F47721"/>
+            <text x="216" y="85" fill="rgba(255,255,255,0.78)" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="500" letter-spacing="0.4">Global Reach. Local Delivery.</text>
+          </svg>
+        `;
+        const logoImage = new Image();
+        logoImage.onload = () => {
+          ctx.drawImage(logoImage, 0, 0, labelCanvas.width, labelCanvas.height);
+          labelTex.needsUpdate = true;
+        };
+        logoImage.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(logoSvg);
 
         const labelTex = new THREE.CanvasTexture(labelCanvas);
         const sideSign = new THREE.Mesh(
