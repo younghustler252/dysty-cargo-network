@@ -1,3 +1,5 @@
+import { FallbackImage } from "@/components/ui/fallback-image";
+
 const services = [
     {
         id: "division-air",
@@ -68,12 +70,9 @@ export function ServicesSection() {
                         >
                             <div className="service-media">
                                 <span className="service-index-tag">{service.number} / {service.name}</span>
-                                <img
+                                <FallbackImage
                                     alt={service.alt}
-                                    loading="lazy"
-                                    onError={(event) => {
-                                        event.currentTarget.src = service.fallback;
-                                    }}
+                                    fallbackSrc={service.fallback}
                                     src={service.image}
                                 />
                             </div>
