@@ -1,6 +1,6 @@
 export function HeroSection() {
     return (
-        <section aria-label="Global Freight Experience 3D Hero" className="hero" id="home">
+        <section aria-label="Cargo and logistics services across Nigeria" className="hero" id="home">
             <div className="hero-webgl-stage" id="hero3dStage" />
             <div aria-hidden="true" className="hero-scrim" />
             <div aria-hidden="true" className="hero-frame-lines">
@@ -16,14 +16,15 @@ export function HeroSection() {
                 <div className="hero-editorial-block">
                     <div className="hero-eyebrow hero-anim">
                         <span className="hero-eyebrow-line" />
-                        <span className="hero-eyebrow-label">01 // Global Freight Experience</span>
+                        <span className="hero-eyebrow-label">01 // Cargo &amp; Logistics Network</span>
                     </div>
                     <h1 className="hero-headline hero-anim">
-                        Global Reach.
-                        <span className="hero-headline-accent">Local Delivery.</span>
+                        Cargo &amp; Logistics.
+                        <span className="hero-headline-accent">Global Reach. Local Delivery.</span>
                     </h1>
                     <p className="hero-subcopy hero-anim">
-                        Connecting international markets to African destinations and delivering cargo across Nigeria.
+                        International air freight, road haulage, express parcel dispatch, and dependable cargo delivery
+                        connecting global markets with destinations across Nigeria.
                     </p>
 
                     <div className="hero-tracker-box hero-anim">
