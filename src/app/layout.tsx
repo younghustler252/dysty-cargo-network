@@ -12,6 +12,11 @@ export const metadata: Metadata = {
     description:
         "DYSTY Cargo Network provides cargo logistics in Nigeria, international air freight, road haulage, freight forwarding, express parcel dispatch, and nationwide delivery solutions.",
     applicationName: "DYSTY Cargo Network",
+    icons: {
+        icon: "/icon.svg",
+        shortcut: "/icon.svg",
+        apple: "/icon.svg"
+    },
     alternates: {
         canonical: "/"
     },
