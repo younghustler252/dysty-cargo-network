@@ -260,10 +260,10 @@
                 }
               });
 
-              // The model is rotated 90 degrees around Y to face the hero
-              // camera. Its original local X axis is therefore the trailer's
-              // visible side axis; placing the decal on local Z puts it on an
-              // end face. Mount matching printed panels on both long sides.
+              // After the model's Y rotation, its long trailer axis is local X
+              // and its side faces are local Z. PlaneGeometry already lies in
+              // the XY plane, so it must NOT be rotated around Y: doing so turns
+              // the artwork toward the truck's front/rear instead of its side.
               const decalWidth = Math.min(normalizedSize.x * 0.43, 4.9);
               const decalHeight = decalWidth / (4.4 / 1.35);
               const decalMaterial = new THREE.MeshBasicMaterial({
@@ -280,11 +280,10 @@
                 decalMaterial
               );
               nearSideDecal.position.set(
-                -normalizedSize.z / 2 - 0.035,
+                -normalizedSize.x * 0.14,
                 normalizedSize.y * 0.63,
-                0
+                normalizedSize.z / 2 + 0.035
               );
-              nearSideDecal.rotation.y = -Math.PI / 2;
               modelRoot.add(nearSideDecal);
 
               const farSideDecal = new THREE.Mesh(
@@ -292,11 +291,11 @@
                 decalMaterial.clone()
               );
               farSideDecal.position.set(
-                normalizedSize.z / 2 + 0.035,
+                -normalizedSize.x * 0.14,
                 normalizedSize.y * 0.63,
-                0
+                -normalizedSize.z / 2 - 0.035
               );
-              farSideDecal.rotation.y = Math.PI / 2;
+              farSideDecal.rotation.y = Math.PI;
               modelRoot.add(farSideDecal);
 
               chassisGroup.add(modelRoot);
