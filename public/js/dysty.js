@@ -145,12 +145,30 @@
         labelCanvas.width = 512;
         labelCanvas.height = 160;
         const ctx = labelCanvas.getContext('2d');
+        // Draw the DYSTY brand mark as well as the wordmark so the trailer
+        // carries a recognisable company identity even before web fonts load.
         ctx.fillStyle = '#071F43';
-        ctx.font = 'italic 800 72px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('DYSTY', 34, 86);
+        ctx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+        ctx.fillStyle = '#F47721';
+        ctx.fillRect(22, 26, 42, 7);
+        ctx.fillRect(12, 39, 52, 7);
+        ctx.fillRect(28, 52, 36, 7);
+        ctx.beginPath();
+        ctx.moveTo(78, 24);
+        ctx.lineTo(100, 24);
+        ctx.lineTo(86, 61);
+        ctx.lineTo(66, 61);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'italic 800 76px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('DYSTY', 112, 91);
         ctx.fillStyle = '#F47721';
         ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('CARGO NETWORK • GLOBAL REACH', 36, 124);
+        ctx.fillText('CARGO NETWORK', 116, 126);
+        ctx.fillStyle = '#D9E3F2';
+        ctx.font = '500 14px Inter, sans-serif';
+        ctx.fillText('GLOBAL REACH. LOCAL DELIVERY.', 116, 147);
 
         const labelTex = new THREE.CanvasTexture(labelCanvas);
         const sideSign = new THREE.Mesh(
@@ -178,6 +196,86 @@
         const nose = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.05, 1.98), navyCabMat);
         nose.position.set(4.35, 1.15, 0);
         chassisGroup.add(nose);
+
+        // Front bumper, grille and layered cab details add depth to the tractor.
+        const bumperMat = new THREE.MeshStandardMaterial({ color: 0x9aa8b8, metalness: 0.82, roughness: 0.28 });
+        const grilleMat = new THREE.MeshStandardMaterial({ color: 0x020914, metalness: 0.45, roughness: 0.42 });
+        const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 2.08), bumperMat);
+        frontBumper.position.set(4.96, 0.62, 0);
+        chassisGroup.add(frontBumper);
+
+        const frontGrille = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.48, 0.78), grilleMat);
+        frontGrille.position.set(4.946, 1.12, 0);
+        chassisGroup.add(frontGrille);
+
+        for (let i = 0; i < 5; i++) {
+          const grilleBar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.055, 0.025, 0.72),
+            bumperMat
+          );
+          grilleBar.position.set(4.975, 0.94 + i * 0.085, 0);
+          chassisGroup.add(grilleBar);
+        }
+
+        // Door glass, side mirrors, handles and fuel tank make the cab less block-like.
+        const sideWindow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.58, 0.62, 0.035),
+          glassMat
+        );
+        sideWindow.position.set(3.35, 2.02, 1.035);
+        sideWindow.rotation.z = -0.22;
+        chassisGroup.add(sideWindow);
+
+        const mirrorArm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.06, 0.48, 0.06),
+          bumperMat
+        );
+        mirrorArm.position.set(3.72, 2.0, 1.16);
+        chassisGroup.add(mirrorArm);
+
+        const sideMirror = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.28, 0.12),
+          navyCabMat
+        );
+        sideMirror.position.set(3.72, 2.22, 1.19);
+        chassisGroup.add(sideMirror);
+
+        const doorHandle = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.035, 0.025),
+          bumperMat
+        );
+        doorHandle.position.set(2.95, 1.72, 1.045);
+        chassisGroup.add(doorHandle);
+
+        const fuelTank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.22, 0.92, 20),
+          bumperMat
+        );
+        fuelTank.rotation.z = Math.PI / 2;
+        fuelTank.position.set(2.15, 0.72, 1.04);
+        chassisGroup.add(fuelTank);
+
+        // Trailer panel seams and reflective safety strips catch the studio lighting.
+        const trailerSeamMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd4df,
+          metalness: 0.25,
+          roughness: 0.48,
+        });
+        for (let i = 0; i < 10; i++) {
+          const seam = new THREE.Mesh(
+            new THREE.BoxGeometry(0.025, 2.48, 0.018),
+            trailerSeamMat
+          );
+          seam.position.set(-4.72 + i * 0.7, 1.85, 1.085);
+          chassisGroup.add(seam);
+        }
+
+        const reflectiveStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(6.2, 0.055, 0.025),
+          new THREE.MeshBasicMaterial({ color: 0xf47721 })
+        );
+        reflectiveStrip.position.set(-1.55, 0.98, 1.105);
+        chassisGroup.add(reflectiveStrip);
 
         // Illuminated LED Headlights + Volumetric Cones
         [-0.68, 0.68].forEach((zPos) => {
@@ -230,16 +328,25 @@
             .to(chassisGroup.rotation, { z: 0, duration: 0.4, ease: 'elastic.out(1, 0.5)' }, 2.44);
 
           if (window.ScrollTrigger) {
-            gsap.to(truckGroup.position, {
-              x: 24,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: '#home',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 0.85,
-              },
-            });
+            // The entrance animation owns the initial drive-in. The scroll
+            // animation starts from the parked position and only drives the
+            // truck out as the visitor scrolls through the hero section.
+            gsap.fromTo(
+              truckGroup.position,
+              { x: targetHeroX },
+              {
+                x: 24,
+                ease: 'none',
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: '#home',
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.85,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
           }
         }
 
