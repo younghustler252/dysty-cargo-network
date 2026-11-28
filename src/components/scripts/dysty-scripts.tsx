@@ -24,6 +24,7 @@ export function DystyScripts() {
 
                 const script = document.createElement("script");
                 script.src = src;
+                script.type = src.endsWith("dysty-three-loader.js") ? "module" : "text/javascript";
                 script.async = false;
                 script.dataset.dystySrc = src;
                 script.onload = () => {
@@ -36,8 +37,7 @@ export function DystyScripts() {
 
         async function initialise() {
             try {
-                await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
-                await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js");
+                await loadScript("/js/dysty-three-loader.js");
                 await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js");
                 await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js");
 
