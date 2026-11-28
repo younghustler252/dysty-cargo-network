@@ -1,13 +1,12 @@
+import { FallbackImage } from "@/components/ui/fallback-image";
+
 export function ContactSection() {
     return (
         <section aria-labelledby="contactHeading" className="contact-section" id="contact">
             <div className="contact-bg">
-                <img
+                <FallbackImage
                     alt="International port gantry cranes and cargo terminal infrastructure"
-                    loading="lazy"
-                    onError={(event) => {
-                        event.currentTarget.src = "https://placehold.co/1920x900/06152D/FFFFFF?text=DYSTY+Cargo+Network";
-                    }}
+                    fallbackSrc="https://placehold.co/1920x900/06152D/FFFFFF?text=DYSTY+Cargo+Network"
                     src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85"
                 />
             </div>
