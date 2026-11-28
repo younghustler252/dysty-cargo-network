@@ -199,7 +199,7 @@
           gltfLoader.setKTX2Loader(ktx2Loader);
           gltfLoader.setMeshoptDecoder(THREE.MeshoptDecoder);
           gltfLoader.load(
-            'https://tevy.dev/models/semi-truck/lod1.glb',
+            'https://tevy.dev/models/semi-truck/v1/lod1.glb',
             (gltf) => {
               const modelRoot = gltf.scene;
               modelRoot.updateMatrixWorld(true);
