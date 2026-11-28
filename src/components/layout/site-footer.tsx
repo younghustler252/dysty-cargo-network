@@ -1,9 +1,59 @@
-"use client";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
-import { Markup } from "@/components/shared/markup";
+const navigation = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Coverage", href: "#coverage" },
+  { label: "Contact", href: "#contact" },
+];
 
-const markup = "<footer class=\"site-footer\">\n<div class=\"container\">\n<div class=\"footer-grid\">\n<div>\n<a aria-label=\"DYSTY Cargo Network\" class=\"brand-lockup\" href=\"#home\">\n<svg aria-label=\"DYSTY Cargo Network Logo\" class=\"brand-logo-svg\" fill=\"none\" role=\"img\" viewbox=\"0 0 364 112\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"52\" x=\"34\" y=\"21\"></rect>\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"68\" x=\"14\" y=\"32\"></rect>\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"46\" x=\"28\" y=\"43\"></rect>\n<path d=\"M74 21H92L80 49.5H64L74 21Z\" fill=\"#F47721\"></path>\n<path d=\"M104 8H156C184 8 201 23 197 46C193 68 171 80 142 80H108L115 62H143C161 62 174 55 177 43C180 31 170 24 152 24H99L104 8Z\" fill=\"#FFFFFF\"></path>\n<path d=\"M68 80C86 47 126 25 182 26C142 32 108 51 90 80H68Z\" fill=\"#FFFFFF\"></path>\n<path d=\"M94 80C111 53 142 34 185 28C152 38 128 56 116 80H94Z\" fill=\"#F47721\"></path>\n<g transform=\"translate(166, 25)\">\n<polygon fill=\"#F47721\" points=\"18,0 36,7 18,14 0,7\"></polygon>\n<polygon fill=\"#06152D\" points=\"14,1.5 22,4.6 18,6.2 10,3.1\"></polygon>\n<polygon fill=\"#F47721\" points=\"0,9 17,15.5 17,33 0,26.5\"></polygon>\n<polygon fill=\"#DF6612\" points=\"19,15.5 36,9 36,26.5 19,33\"></polygon>\n</g>\n<text fill=\"#FFFFFF\" font-family=\"'Plus Jakarta Sans', sans-serif\" font-size=\"38\" font-style=\"italic\" font-weight=\"800\" letter-spacing=\"1.5\" x=\"215\" y=\"54\">DYSTY</text>\n<polygon fill=\"#F47721\" points=\"215,66 232,65 232,67\"></polygon>\n<text fill=\"#FFFFFF\" font-family=\"'Plus Jakarta Sans', sans-serif\" font-size=\"10.2\" font-weight=\"700\" letter-spacing=\"2.4\" x=\"237\" y=\"69\">CARGO NETWORK</text>\n<polygon fill=\"#F47721\" points=\"354,66 337,65 337,67\"></polygon>\n<text fill=\"rgba(255,255,255,0.75)\" font-family=\"'Inter', sans-serif\" font-size=\"10.5\" font-style=\"italic\" font-weight=\"500\" letter-spacing=\"0.4\" x=\"216\" y=\"85\">Global Reach. Local Delivery.</text>\n</svg>\n</a>\n<p class=\"footer-tagline\">\n            Connecting international markets to African destinations and delivering cargo across Nigeria.\n          </p>\n</div>\n<div>\n<h3 class=\"footer-heading\">Navigation</h3>\n<ul class=\"footer-list\">\n<li><a href=\"#home\">Home</a></li>\n<li><a href=\"#services\">Services</a></li>\n<li><a href=\"#about\">About</a></li>\n<li><a href=\"#coverage\">Coverage</a></li>\n<li><a href=\"#contact\">Contact</a></li>\n</ul>\n</div>\n<div>\n<h3 class=\"footer-heading\">Service Divisions</h3>\n<ul class=\"footer-list\">\n<li><a href=\"#division-air\">DYSTY AIR — International Air Cargo</a></li>\n<li><a href=\"#division-road\">DYSTY ROAD — Road Freight &amp; Haulage</a></li>\n<li><a href=\"#division-express\">DYSTY EXPRESS — Parcels &amp; Express</a></li>\n<li><a href=\"#division-nationwide\">DYSTY NATIONWIDE — Nigeria Delivery</a></li>\n</ul>\n</div>\n<!-- Matching Contact Column in Footer (Placeholder Details) -->\n<div>\n<h3 class=\"footer-heading\">Dispatch &amp; Terminal</h3>\n<ul class=\"footer-list\">\n<li>Plot 14, Airport Road Cargo Corridor, Ikeja, Lagos, Nigeria <span style=\"color: var(--cargo-orange); font-family: var(--font-mono); font-size: 0.72rem;\">[Placeholder]</span></li>\n<li><a href=\"tel:+2348000000000\">+234 (0) 800 000 0000</a></li>\n<li><a href=\"tel:+2348000000001\">+234 (0) 800 000 0001</a></li>\n<li><a href=\"mailto:dispatch@dystycargo.com\">dispatch@dystycargo.com</a></li>\n<li><a href=\"mailto:quotes@dystycargo.com\">quotes@dystycargo.com</a></li>\n</ul>\n</div>\n</div>\n<div class=\"footer-bottom\">\n<span>© <span id=\"footerYear\"></span> DYSTY Cargo Network. All rights reserved.</span>\n<span>Global Reach. Local Delivery.</span>\n</div>\n</div>\n</footer>";
+const divisions = [
+  { label: "DYSTY AIR — International Air Cargo", href: "#division-air" },
+  { label: "DYSTY ROAD — Road Freight & Haulage", href: "#division-road" },
+  { label: "DYSTY EXPRESS — Parcels & Express", href: "#division-express" },
+  { label: "DYSTY NATIONWIDE — Nigeria Delivery", href: "#division-nationwide" },
+];
 
 export function SiteFooter() {
-  return <Markup html={markup} />;
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <a className="brand-lockup" href="#home" aria-label="DYSTY Cargo Network">
+              <BrandLogo />
+            </a>
+            <p className="footer-tagline">Connecting international markets to African destinations and delivering cargo across Nigeria.</p>
+          </div>
+          <div>
+            <h3 className="footer-heading">Navigation</h3>
+            <ul className="footer-list">
+              {navigation.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="footer-heading">Service Divisions</h3>
+            <ul className="footer-list">
+              {divisions.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="footer-heading">Dispatch &amp; Terminal</h3>
+            <ul className="footer-list">
+              <li>Plot 14, Airport Road Cargo Corridor, Ikeja, Lagos, Nigeria <span style={{ color: "var(--cargo-orange)", fontFamily: "var(--font-mono)", fontSize: "0.72rem" }}>[Placeholder]</span></li>
+              <li><a href="tel:+2348000000000">+234 (0) 800 000 0000</a></li>
+              <li><a href="tel:+2348000000001">+234 (0) 800 000 0001</a></li>
+              <li><a href="mailto:dispatch@dystycargo.com">dispatch@dystycargo.com</a></li>
+              <li><a href="mailto:quotes@dystycargo.com">quotes@dystycargo.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© <span id="footerYear" /> DYSTY Cargo Network. All rights reserved.</span>
+          <span>Global Reach. Local Delivery.</span>
+        </div>
+      </div>
+    </footer>
+  );
 }
