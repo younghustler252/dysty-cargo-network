@@ -229,7 +229,9 @@
               }
 
               const normalizedScale = 11 / longestSide;
-              modelRoot.scale.setScalar(normalizedScale);
+              // Give the tractor and trailer a slightly taller, more substantial
+              // road presence without increasing the truck's length or width.
+              modelRoot.scale.set(normalizedScale, normalizedScale * 1.16, normalizedScale);
               modelRoot.updateMatrixWorld(true);
 
               bounds = new THREE.Box3().setFromObject(modelRoot);
@@ -258,26 +260,44 @@
                 }
               });
 
-              // Add a branded trailer-side panel using the DYSTY wordmark
-              // texture already used by the procedural fallback.
-              const decalWidth = Math.min(normalizedSize.x * 0.43, 4.6);
+              // The model is rotated 90 degrees around Y to face the hero
+              // camera. Its original local X axis is therefore the trailer's
+              // visible side axis; placing the decal on local Z puts it on an
+              // end face. Mount matching printed panels on both long sides.
+              const decalWidth = Math.min(normalizedSize.x * 0.43, 4.9);
               const decalHeight = decalWidth / (4.4 / 1.35);
-              const brandDecal = new THREE.Mesh(
+              const decalMaterial = new THREE.MeshBasicMaterial({
+                map: labelTex,
+                transparent: true,
+                depthWrite: false,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                side: THREE.DoubleSide
+              });
+
+              const nearSideDecal = new THREE.Mesh(
                 new THREE.PlaneGeometry(decalWidth, decalHeight),
-                new THREE.MeshBasicMaterial({
-                  map: labelTex,
-                  transparent: true,
-                  depthWrite: false,
-                  polygonOffset: true,
-                  polygonOffsetFactor: -2
-                })
+                decalMaterial
               );
-              brandDecal.position.set(
-                -normalizedSize.x * 0.14,
-                normalizedSize.y * 0.62,
-                normalizedSize.z / 2 + 0.025
+              nearSideDecal.position.set(
+                -normalizedSize.z / 2 - 0.035,
+                normalizedSize.y * 0.63,
+                0
               );
-              modelRoot.add(brandDecal);
+              nearSideDecal.rotation.y = -Math.PI / 2;
+              modelRoot.add(nearSideDecal);
+
+              const farSideDecal = new THREE.Mesh(
+                new THREE.PlaneGeometry(decalWidth, decalHeight),
+                decalMaterial.clone()
+              );
+              farSideDecal.position.set(
+                normalizedSize.z / 2 + 0.035,
+                normalizedSize.y * 0.63,
+                0
+              );
+              farSideDecal.rotation.y = Math.PI / 2;
+              modelRoot.add(farSideDecal);
 
               chassisGroup.add(modelRoot);
               fallbackGroup.visible = false;
