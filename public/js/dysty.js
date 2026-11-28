@@ -47,9 +47,15 @@
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x06152D, 0.032);
 
-        const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 200);
-        camera.position.set(-4.3, 3.0, 11.4);
-        camera.lookAt(1.7, 1.3, 0);
+        const mobileViewport = window.matchMedia('(max-width: 600px)').matches;
+        const camera = new THREE.PerspectiveCamera(
+          mobileViewport ? 48 : 40,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          200
+        );
+        camera.position.set(mobileViewport ? -2.2 : -4.3, mobileViewport ? 3.8 : 3.0, mobileViewport ? 15.5 : 11.4);
+        camera.lookAt(mobileViewport ? 0.2 : 1.7, mobileViewport ? 1.15 : 1.3, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         renderer.setSize(container.clientWidth, container.clientHeight);
@@ -92,10 +98,13 @@
 
         // Master Truck Group
         const truckGroup = new THREE.Group();
-        const targetHeroX = window.innerWidth >= 1080 ? 2.25 : 0.25;
+        const isCompactViewport = window.matchMedia('(max-width: 600px)').matches;
+        const targetHeroX = window.innerWidth >= 1080 ? 2.25 : (isCompactViewport ? -0.2 : 0.25);
+        const truckScale = isCompactViewport ? 0.48 : window.innerWidth <= 860 ? 0.68 : 1;
         // Keep scroll movement and the initial entrance on separate transforms.
-        // This prevents the two GSAP animations from fighting over one position.
+        // The responsive scale prevents the trailer from dominating narrow screens.
         truckGroup.position.set(targetHeroX, 0, 0);
+        truckGroup.scale.setScalar(truckScale);
         scene.add(truckGroup);
 
         const chassisGroup = new THREE.Group();
@@ -363,9 +372,25 @@
 
         window.addEventListener('resize', () => {
           if (!container) return;
+          const compact = window.matchMedia('(max-width: 600px)').matches;
+          const tablet = window.matchMedia('(max-width: 860px)').matches;
+          const nextScale = compact ? 0.48 : tablet ? 0.68 : 1;
+          const nextHeroX = window.innerWidth >= 1080 ? 2.25 : (compact ? -0.2 : 0.25);
+
+          truckGroup.scale.setScalar(nextScale);
+          truckGroup.position.x = nextHeroX;
+
+          camera.fov = compact ? 48 : 40;
+          camera.position.set(
+            compact ? -2.2 : -4.3,
+            compact ? 3.8 : 3.0,
+            compact ? 15.5 : 11.4
+          );
+          camera.lookAt(compact ? 0.2 : 1.7, compact ? 1.15 : 1.3, 0);
           camera.aspect = container.clientWidth / container.clientHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(container.clientWidth, container.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.5 : 2));
         });
 
         const clock = new THREE.Clock();
