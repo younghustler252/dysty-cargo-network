@@ -111,6 +111,7 @@
         chassisGroup.position.x = reducedMotion ? 0 : -22;
         truckGroup.add(chassisGroup);
         const wheels = [];
+        const modelWheels = [];
         const fallbackGroup = new THREE.Group();
         chassisGroup.add(fallbackGroup);
 
@@ -192,6 +193,11 @@
         // the same approximate footprint as the former hero truck.
         if (THREE.GLTFLoader) {
           const gltfLoader = new THREE.GLTFLoader();
+          const ktx2Loader = new THREE.KTX2Loader()
+            .setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/')
+            .detectSupport(renderer);
+          gltfLoader.setKTX2Loader(ktx2Loader);
+          gltfLoader.setMeshoptDecoder(THREE.MeshoptDecoder);
           gltfLoader.load(
             'https://tevy.dev/models/semi-truck/lod1.glb',
             (gltf) => {
@@ -229,6 +235,10 @@
 
               // Preserve the source model's realistic materials and details.
               modelRoot.traverse((node) => {
+                if (/^(wheel_|trailer_wheel_)/i.test(node.name)) {
+                  modelWheels.push(node);
+                }
+
                 if (node.isMesh) {
                   node.castShadow = true;
                   node.receiveShadow = true;
@@ -489,6 +499,9 @@
           prevTruckX = currentTruckX;
           wheels.forEach((w) => {
             w.rotation.z -= dx * 1.9 + 0.012;
+          });
+          modelWheels.forEach((wheel) => {
+            wheel.rotation.x -= dx * 3.2;
           });
 
           if (!reducedMotion) {
