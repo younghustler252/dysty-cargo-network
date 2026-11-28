@@ -1,15 +1,51 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://dynastyheirship.com";
+
 export const metadata: Metadata = {
-    title: "DYSTY CARGO NETWORK — Global Reach. Local Delivery.",
+    metadataBase: new URL(siteUrl),
+    title: {
+        default: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
+        template: "%s | DYSTY Cargo Network"
+    },
     description:
-        "DYSTY Cargo Network is a multi-destination cargo and logistics company providing international air cargo services, freight forwarding, cross-border cargo distribution, and nationwide delivery solutions."
+        "DYSTY Cargo Network provides cargo logistics in Nigeria, international air freight, road haulage, freight forwarding, express parcel dispatch, and nationwide delivery solutions.",
+    applicationName: "DYSTY Cargo Network",
+    alternates: {
+        canonical: "/"
+    },
+    openGraph: {
+        type: "website",
+        url: siteUrl,
+        siteName: "DYSTY Cargo Network",
+        title: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
+        description:
+            "International air cargo, road freight, parcel dispatch, freight forwarding, and nationwide delivery solutions across Nigeria.",
+        locale: "en_NG"
+    },
+    twitter: {
+        card: "summary",
+        title: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
+        description:
+            "International air cargo, road freight, parcel dispatch, freight forwarding, and nationwide delivery solutions across Nigeria."
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1
+        }
+    }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html className="scroll-smooth" lang="en">
+        <html className="scroll-smooth" lang="en-NG">
             <head>
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
