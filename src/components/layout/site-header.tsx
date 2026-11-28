@@ -1,9 +1,44 @@
-"use client";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
-import { Markup } from "@/components/shared/markup";
-
-const markup = "<header class=\"site-header\" id=\"siteHeader\">\n<div class=\"container header-inner\">\n<!-- Official DYSTY Cargo Network Inline SVG Brand Identity -->\n<a aria-label=\"DYSTY Cargo Network — Home\" class=\"brand-lockup\" href=\"#home\">\n<svg aria-labelledby=\"dystyHeaderLogoTitle\" class=\"brand-logo-svg\" fill=\"none\" role=\"img\" viewbox=\"0 0 364 112\" xmlns=\"http://www.w3.org/2000/svg\">\n<title id=\"dystyHeaderLogoTitle\">DYSTY Cargo Network</title>\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"52\" x=\"34\" y=\"21\"></rect>\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"68\" x=\"14\" y=\"32\"></rect>\n<rect fill=\"#F47721\" height=\"6.5\" rx=\"3.25\" width=\"46\" x=\"28\" y=\"43\"></rect>\n<path d=\"M74 21H92L80 49.5H64L74 21Z\" fill=\"#F47721\"></path>\n<path class=\"logo-navy-fill\" d=\"M104 8H156C184 8 201 23 197 46C193 68 171 80 142 80H108L115 62H143C161 62 174 55 177 43C180 31 170 24 152 24H99L104 8Z\" fill=\"#FFFFFF\"></path>\n<path class=\"logo-navy-fill\" d=\"M68 80C86 47 126 25 182 26C142 32 108 51 90 80H68Z\" fill=\"#FFFFFF\"></path>\n<path d=\"M94 80C111 53 142 34 185 28C152 38 128 56 116 80H94Z\" fill=\"#F47721\"></path>\n<g transform=\"translate(166, 25)\">\n<polygon fill=\"#F47721\" points=\"18,0 36,7 18,14 0,7\"></polygon>\n<polygon fill=\"#FFFFFF\" points=\"14,1.5 22,4.6 18,6.2 10,3.1\"></polygon>\n<polygon fill=\"#F47721\" points=\"0,9 17,15.5 17,33 0,26.5\"></polygon>\n<polygon fill=\"#DF6612\" points=\"19,15.5 36,9 36,26.5 19,33\"></polygon>\n</g>\n<text class=\"logo-navy-fill\" fill=\"#FFFFFF\" font-family=\"'Plus Jakarta Sans', sans-serif\" font-size=\"38\" font-style=\"italic\" font-weight=\"800\" letter-spacing=\"1.5\" x=\"215\" y=\"54\">DYSTY</text>\n<polygon fill=\"#F47721\" points=\"215,66 232,65 232,67\"></polygon>\n<text class=\"logo-navy-fill\" fill=\"#FFFFFF\" font-family=\"'Plus Jakarta Sans', sans-serif\" font-size=\"10.2\" font-weight=\"700\" letter-spacing=\"2.4\" x=\"237\" y=\"69\">CARGO NETWORK</text>\n<polygon fill=\"#F47721\" points=\"354,66 337,65 337,67\"></polygon>\n<text class=\"logo-tagline-fill\" fill=\"rgba(255,255,255,0.78)\" font-family=\"'Inter', sans-serif\" font-size=\"10.5\" font-style=\"italic\" font-weight=\"500\" letter-spacing=\"0.4\" x=\"216\" y=\"85\">Global Reach. Local Delivery.</text>\n</svg>\n</a>\n<!-- Upper-Right Navigation & CTA -->\n<div class=\"header-right\">\n<nav aria-label=\"Main Navigation\">\n<ul class=\"nav-links\">\n<li><a class=\"nav-link is-active\" href=\"#home\">Home</a></li>\n<li><a class=\"nav-link\" href=\"#services\">Services</a></li>\n<li><a class=\"nav-link\" href=\"#about\">About</a></li>\n<li><a class=\"nav-link\" href=\"#coverage\">Coverage</a></li>\n<li><a class=\"nav-link\" href=\"#contact\">Contact</a></li>\n</ul>\n</nav>\n<button class=\"btn btn-primary btn-nav\" data-open-inquiry=\"\" type=\"button\">\n          Instant Quote\n        </button>\n<button aria-expanded=\"false\" aria-label=\"Open menu\" class=\"mobile-menu-btn\" id=\"openMobileDrawer\" type=\"button\">\n<svg fill=\"none\" height=\"22\" stroke=\"currentColor\" stroke-linecap=\"square\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\">\n<line x1=\"3\" x2=\"21\" y1=\"7\" y2=\"7\"></line>\n<line x1=\"3\" x2=\"21\" y1=\"12\" y2=\"12\"></line>\n<line x1=\"3\" x2=\"21\" y1=\"17\" y2=\"17\"></line>\n</svg>\n</button>\n</div>\n</div>\n</header>";
+const navigation = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Coverage", href: "#coverage" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function SiteHeader() {
-  return <Markup html={markup} />;
+  return (
+    <header className="site-header" id="siteHeader">
+      <div className="container header-inner">
+        <a className="brand-lockup" href="#home" aria-label="DYSTY Cargo Network — Home">
+          <BrandLogo />
+        </a>
+        <div className="header-right">
+          <nav aria-label="Main Navigation">
+            <ul className="nav-links">
+              {navigation.map((item, index) => (
+                <li key={item.href}>
+                  <a className={index === 0 ? "nav-link is-active" : "nav-link"} href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <button className="btn btn-primary btn-nav" data-open-inquiry="" type="button">
+            Instant Quote
+          </button>
+          <button aria-expanded="false" aria-label="Open menu" className="mobile-menu-btn" id="openMobileDrawer" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+              <line x1="3" x2="21" y1="7" y2="7" />
+              <line x1="3" x2="21" y1="12" y2="12" />
+              <line x1="3" x2="21" y1="17" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
 }
