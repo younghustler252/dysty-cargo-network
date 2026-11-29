@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         template: "%s | DYSTY Cargo Network"
     },
     description:
-        "DYSTY Cargo Network provides cargo logistics in Nigeria, international air freight, road haulage, freight forwarding, express parcel dispatch, and nationwide delivery solutions.",
+        "DYSTY Cargo Network connects international markets to African destinations through international air cargo, UK–Africa cargo services, Africa-wide distribution, freight forwarding, interstate road freight, and nationwide door-to-door delivery across Nigeria.",
     applicationName: "DYSTY Cargo Network",
     icons: {
         icon: "/icon.svg",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         siteName: "DYSTY Cargo Network",
         title: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
         description:
-            "International air cargo, road freight, parcel dispatch, freight forwarding, and nationwide delivery solutions across Nigeria.",
+            "International air cargo, UK–Africa cargo services, Africa-wide cargo distribution, freight forwarding, interstate road freight, and nationwide delivery across Nigeria.",
         locale: "en_NG"
     },
     twitter: {
