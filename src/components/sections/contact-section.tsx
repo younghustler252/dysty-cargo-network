@@ -18,7 +18,7 @@ export function ContactSection() {
                     <div className="section-index section-index--on-dark">05 / Dispatch &amp; Contact</div>
                     <h2 className="contact-heading" id="contactHeading">Wherever Cargo Needs to Go.</h2>
                     <p className="contact-subcopy">
-                        From international air and ocean freight forwarding to direct nationwide delivery across Nigeria,
+                        From international air cargo and freight forwarding to nationwide delivery across Nigeria,
                         reach our cargo dispatch desk directly or launch an instant rate estimate.
                     </p>
 
@@ -63,8 +63,8 @@ export function ContactSection() {
                         </span>
                         <h3 className="dispatch-form-title">Send a Direct Freight Inquiry</h3>
                         <p className="dispatch-form-subtitle">
-                            Connect straight with our operations coordinators for custom routing, charter space, or
-                            commercial haulage.
+                            Tell us about your cargo, route, and delivery requirements. Our team will help you
+                            with the appropriate cargo and logistics solution.
                         </p>
                     </div>
 
