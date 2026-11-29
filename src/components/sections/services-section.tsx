@@ -9,8 +9,8 @@ const services = [
         image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
         fallback: "https://placehold.co/1200x720/071F43/FFFFFF?text=DYSTY+AIR",
         alt: "International cargo freighter loading operations on terminal tarmac",
-        tagline: "International air cargo and freight forwarding.",
-        description: "International air freight forwarding for commercial cargo, connecting global shipping origins to African destinations with coordinated documentation and onward delivery in Nigeria."
+        tagline: "International air cargo and UK–Africa cargo services.",
+        description: "International air cargo, UK–Africa cargo services, air freight and freight forwarding, and personal effects and parcel shipping."
     },
     {
         id: "division-road",
@@ -20,8 +20,8 @@ const services = [
         image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=85",
         fallback: "https://placehold.co/900x720/071F43/FFFFFF?text=DYSTY+ROAD",
         alt: "Heavy commercial road freight convoy moving along transit corridor",
-        tagline: "Road freight, haulage and cargo transportation.",
-        description: "Commercial road haulage and overland freight for business, wholesale, industrial, and palletized cargo movements, supporting distribution between Nigerian destinations."
+        tagline: "Interstate road freight and cargo transportation.",
+        description: "Interstate road freight for business and commercial cargo, supporting the movement of goods between destinations."
     },
     {
         id: "division-express",
@@ -30,9 +30,9 @@ const services = [
         category: "express",
         image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=85",
         fallback: "https://placehold.co/900x720/071F43/FFFFFF?text=DYSTY+EXPRESS",
-        alt: "Precision parcel sorting and express cargo handling facility",
-        tagline: "Express parcel delivery and dispatch.",
-        description: "Expedited parcel dispatch for priority business consignments, documents, and time-sensitive packages, with careful handling from collection through delivery."
+        alt: "Parcel sorting and express cargo handling",
+        tagline: "Personal effects, parcels and door-to-door delivery.",
+        description: "Personal effects and parcel shipping, with door-to-door delivery solutions for individuals and businesses."
     },
     {
         id: "division-nationwide",
@@ -42,8 +42,8 @@ const services = [
         image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85",
         fallback: "https://placehold.co/1200x720/071F43/FFFFFF?text=DYSTY+NATIONWIDE",
         alt: "Commercial distribution fleet and logistics terminal for nationwide Nigerian delivery",
-        tagline: "Nationwide cargo and door-to-door delivery.",
-        description: "Domestic cargo logistics connecting freight terminals and regional distribution points with businesses and recipients across Nigeria."
+        tagline: "Africa-wide distribution and nationwide Nigeria delivery.",
+        description: "Africa-wide cargo distribution and nationwide Nigeria delivery, including remote-area and last-mile delivery to communities across the country."
     }
 ];
 
@@ -53,12 +53,12 @@ export function ServicesSection() {
             <div className="container">
                 <div className="services-header reveal-section">
                     <div>
-                        <div className="section-index section-index--on-light">02 / Divisions</div>
+                        <div className="section-index section-index--on-light">02 / Our Services</div>
                         <h2 className="services-heading" id="servicesHeading">Cargo &amp; Logistics Services</h2>
                     </div>
                     <p className="services-lead">
-                        Explore international air cargo, road freight and haulage, express parcel dispatch, and
-                        nationwide delivery services for businesses and individuals in Nigeria.
+                        From international air cargo and freight forwarding to interstate road freight,
+                        door-to-door delivery, and last-mile distribution across Nigeria.
                     </p>
                 </div>
 
