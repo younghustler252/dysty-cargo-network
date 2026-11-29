@@ -23,8 +23,8 @@ export function HeroSection() {
                         <span className="hero-headline-accent">Global Reach. Local Delivery.</span>
                     </h1>
                     <p className="hero-subcopy hero-anim">
-                        International air freight, road haulage, express parcel dispatch, and dependable cargo delivery
-                        connecting global markets with destinations across Nigeria.
+                        International air cargo, freight forwarding, cross-border cargo distribution, and nationwide
+                        delivery connecting international markets to African destinations and communities across Nigeria.
                     </p>
 
                     <div className="hero-tracker-box hero-anim">
@@ -65,7 +65,7 @@ export function HeroSection() {
 
             <div aria-hidden="true" className="hero-3d-badge">
                 <span className="pulse-dot" />
-                <span>3D FLEET TELEMETRY • MOVE CURSOR TO INSPECT • SCROLL TO DISPATCH</span>
+                <span>INTERACTIVE CARGO NETWORK • MOVE CURSOR TO INSPECT • SCROLL TO EXPLORE</span>
             </div>
 
             <div className="hero-service-strip">
