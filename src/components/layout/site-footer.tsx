@@ -26,7 +26,7 @@ export function SiteFooter() {
                             <BrandLogo />
                         </a>
                         <p className="footer-tagline">
-                            Connecting international markets to African destinations and delivering cargo across Nigeria.
+                            Connecting international markets to African destinations and delivering cargo throughout Nigeria.
                         </p>
                     </div>
 
