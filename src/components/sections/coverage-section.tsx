@@ -3,19 +3,19 @@ const corridorTiers = [
         code: "01",
         id: "international",
         title: "International Cargo",
-        summary: "Global air and maritime freight intake connecting international origin markets into the DYSTY network."
+        summary: "International air cargo services connecting global markets to African destinations."
     },
     {
         code: "02",
         id: "africa",
         title: "Africa-Wide Distribution",
-        summary: "Coordinated cross-border freight forwarding and regional cargo movement across African destinations."
+        summary: "Cross-border cargo distribution connecting destinations across Africa."
     },
     {
         code: "03",
         id: "nigeria",
         title: "Nationwide Nigeria Delivery",
-        summary: "Dedicated linehaul and final-mile door-to-door distribution throughout Nigeria."
+        summary: "Interstate transportation, door-to-door delivery, and last-mile service to communities throughout Nigeria."
     }
 ];
 
@@ -25,11 +25,11 @@ export function CoverageSection() {
             <div className="container">
                 <div className="coverage-grid">
                     <div className="reveal-section">
-                        <div className="section-index section-index--on-dark">04 / Network Architecture</div>
-                        <h2 className="coverage-heading" id="coverageHeading">Integrated Freight Corridors</h2>
+                        <div className="section-index section-index--on-dark">04 / Our Network</div>
+                        <h2 className="coverage-heading" id="coverageHeading">Connecting Markets &amp; Destinations</h2>
                         <p className="coverage-lead">
-                            A unified cargo architecture linking global supply hubs with regional African distribution
-                            and final-mile delivery throughout Nigeria.
+                            A network designed to connect international markets to African destinations and deliver
+                            cargo throughout Nigeria, from major destinations to remote communities.
                         </p>
 
                         <div aria-label="DYSTY Freight Corridor Tiers" className="corridor-tiers" role="tablist">
@@ -55,12 +55,12 @@ export function CoverageSection() {
 
                     <div className="corridor-canvas reveal-section">
                         <div className="canvas-header">
-                            <span>3D Orbital Corridor Globe</span>
+                            <span>3D Cargo Network Globe</span>
                             <span className="canvas-active-tier" id="activeTierReadout">01 // International Cargo</span>
                         </div>
-                        <div aria-label="Interactive 3D Freight Corridor Globe" id="globe3dContainer" />
+                        <div aria-label="Interactive 3D Cargo Network Globe" id="globe3dContainer" />
                         <div className="canvas-footer">
-                            <span>Drag globe to inspect • Select a tier to isolate arcs</span>
+                            <span>Drag globe to inspect • Select a tier to explore routes</span>
                             <span
                                 style={{
                                     color: "var(--cargo-orange)",
@@ -70,7 +70,7 @@ export function CoverageSection() {
                                     letterSpacing: "0.14em"
                                 }}
                             >
-                                GLOBAL • REGIONAL • LOCAL
+                                GLOBAL • AFRICA • NIGERIA
                             </span>
                         </div>
                     </div>
