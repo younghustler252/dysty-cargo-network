@@ -47,9 +47,15 @@
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x06152D, 0.032);
 
-        const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 200);
-        camera.position.set(-4.3, 3.0, 11.4);
-        camera.lookAt(1.7, 1.3, 0);
+        const mobileViewport = window.matchMedia('(max-width: 600px)').matches;
+        const camera = new THREE.PerspectiveCamera(
+          mobileViewport ? 48 : 40,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          200
+        );
+        camera.position.set(mobileViewport ? -2.2 : -4.3, mobileViewport ? 3.8 : 3.0, mobileViewport ? 15.5 : 11.4);
+        camera.lookAt(mobileViewport ? 0.2 : 1.7, mobileViewport ? 1.15 : 1.3, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         renderer.setSize(container.clientWidth, container.clientHeight);
@@ -92,22 +98,27 @@
 
         // Master Truck Group
         const truckGroup = new THREE.Group();
-        const targetHeroX = window.innerWidth >= 1080 ? 2.25 : 0.25;
-        truckGroup.position.set(reducedMotion ? targetHeroX : -22, 0, 0);
+        const isCompactViewport = window.matchMedia('(max-width: 600px)').matches;
+        const targetHeroX = window.innerWidth >= 1080 ? 2.25 : (isCompactViewport ? -0.2 : 0.25);
+        const truckScale = isCompactViewport ? 0.48 : window.innerWidth <= 860 ? 0.68 : 1;
+        // Keep scroll movement and the initial entrance on separate transforms.
+        // The responsive scale prevents the trailer from dominating narrow screens.
+        truckGroup.position.set(targetHeroX, 0, 0);
+        truckGroup.scale.setScalar(truckScale);
         scene.add(truckGroup);
 
         const chassisGroup = new THREE.Group();
+        chassisGroup.position.x = reducedMotion ? 0 : -22;
         truckGroup.add(chassisGroup);
         const wheels = [];
+        const modelWheels = [];
+        const fallbackGroup = new THREE.Group();
+        chassisGroup.add(fallbackGroup);
 
-        // Optional Custom .GLB Hook:
-        // Uncomment to load a custom .glb semi-truck model instead of procedural rig:
-        /*
-        const gltfLoader = new THREE.GLTFLoader();
-        gltfLoader.load('assets/dysty-truck.glb', (gltf) => {
-          chassisGroup.add(gltf.scene);
-        });
-        */
+        // TEVY_SEMI_TRUCK_MODEL
+        // Keep the existing procedural truck as a graceful fallback while the
+        // detailed GLB model loads, or if the remote asset is unavailable.
+        let detailedTruckLoaded = false;
 
         // Procedural 3D DYSTY Semi-Truck & Branded Cargo Trailer
         const navyCabMat = new THREE.MeshStandardMaterial({ color: 0x071F43, metalness: 0.72, roughness: 0.26 });
@@ -129,28 +140,53 @@
         // Branded Trailer Body
         const trailerMesh = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.55, 2.15), trailerWhiteMat);
         trailerMesh.position.set(-1.55, 1.85, 0);
-        chassisGroup.add(trailerMesh);
+        fallbackGroup.add(trailerMesh);
 
         // Signature Cargo Orange & Deep Navy Lower Livery Stripes
         const stripeOrange = new THREE.Mesh(new THREE.BoxGeometry(6.64, 0.22, 2.18), orangeBrandMat);
         stripeOrange.position.set(-1.55, 1.05, 0);
-        chassisGroup.add(stripeOrange);
+        fallbackGroup.add(stripeOrange);
 
         const stripeNavy = new THREE.Mesh(new THREE.BoxGeometry(6.64, 0.16, 2.18), navyCabMat);
         stripeNavy.position.set(-1.55, 0.86, 0);
-        chassisGroup.add(stripeNavy);
+        fallbackGroup.add(stripeNavy);
 
-        // Crisp Canvas Texture with DYSTY Branding on Trailer Side
+        // Reuse the exact DYSTY wordmark geometry and typography from BrandLogo.
         const labelCanvas = document.createElement('canvas');
-        labelCanvas.width = 512;
-        labelCanvas.height = 160;
+        labelCanvas.width = 728;
+        labelCanvas.height = 224;
         const ctx = labelCanvas.getContext('2d');
         ctx.fillStyle = '#071F43';
-        ctx.font = 'italic 800 72px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('DYSTY', 34, 86);
-        ctx.fillStyle = '#F47721';
-        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('CARGO NETWORK • GLOBAL REACH', 36, 124);
+        ctx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+
+        const logoSvg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 112">
+            <rect x="34" y="21" width="52" height="6.5" rx="3.25" fill="#F47721"/>
+            <rect x="14" y="32" width="68" height="6.5" rx="3.25" fill="#F47721"/>
+            <rect x="28" y="43" width="46" height="6.5" rx="3.25" fill="#F47721"/>
+            <path d="M74 21H92L80 49.5H64L74 21Z" fill="#F47721"/>
+            <path d="M104 8H156C184 8 201 23 197 46C193 68 171 80 142 80H108L115 62H143C161 62 174 55 177 43C180 31 170 24 152 24H99L104 8Z" fill="#FFFFFF"/>
+            <path d="M68 80C86 47 126 25 182 26C142 32 108 51 90 80H68Z" fill="#FFFFFF"/>
+            <path d="M94 80C111 53 142 34 185 28C152 38 128 56 116 80H94Z" fill="#F47721"/>
+            <g transform="translate(166 25)">
+              <polygon points="18,0 36,7 18,14 0,7" fill="#F47721"/>
+              <polygon points="14,1.5 22,4.6 18,6.2 10,3.1" fill="#FFFFFF"/>
+              <polygon points="0,9 17,15.5 17,33 0,26.5" fill="#F47721"/>
+              <polygon points="19,15.5 36,9 36,26.5 19,33" fill="#DF6612"/>
+            </g>
+            <text x="215" y="54" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-style="italic" font-weight="800" letter-spacing="1.5">DYSTY</text>
+            <polygon points="215,66 232,65 232,67" fill="#F47721"/>
+            <text x="237" y="69" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10.2" font-weight="700" letter-spacing="2.4">CARGO NETWORK</text>
+            <polygon points="354,66 337,65 337,67" fill="#F47721"/>
+            <text x="216" y="85" fill="rgba(255,255,255,0.78)" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="500" letter-spacing="0.4">Global Reach. Local Delivery.</text>
+          </svg>
+        `;
+        const logoImage = new Image();
+        logoImage.onload = () => {
+          ctx.drawImage(logoImage, 0, 0, labelCanvas.width, labelCanvas.height);
+          labelTex.needsUpdate = true;
+        };
+        logoImage.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(logoSvg);
 
         const labelTex = new THREE.CanvasTexture(labelCanvas);
         const sideSign = new THREE.Mesh(
@@ -158,32 +194,229 @@
           new THREE.MeshBasicMaterial({ map: labelTex, transparent: true })
         );
         sideSign.position.set(-1.2, 2.1, 1.09);
-        chassisGroup.add(sideSign);
+        fallbackGroup.add(sideSign);
+
+        // Load the supplied detailed semi-truck. The model is normalized to
+        // the same approximate footprint as the former hero truck.
+        if (THREE.GLTFLoader) {
+          const gltfLoader = new THREE.GLTFLoader();
+          const ktx2Loader = new THREE.KTX2Loader()
+            .setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/')
+            .detectSupport(renderer);
+          gltfLoader.setKTX2Loader(ktx2Loader);
+          gltfLoader.setMeshoptDecoder(THREE.MeshoptDecoder);
+          gltfLoader.load(
+            'https://tevy.dev/models/semi-truck/v1/lod1.glb',
+            (gltf) => {
+              const modelRoot = gltf.scene;
+              modelRoot.updateMatrixWorld(true);
+
+              let bounds = new THREE.Box3().setFromObject(modelRoot);
+              let modelSize = bounds.getSize(new THREE.Vector3());
+
+              // GLB assets may use either X or Z as their length axis.
+              if (modelSize.z > modelSize.x) {
+                modelRoot.rotation.y = Math.PI / 2;
+                modelRoot.updateMatrixWorld(true);
+                bounds = new THREE.Box3().setFromObject(modelRoot);
+                modelSize = bounds.getSize(new THREE.Vector3());
+              }
+
+              const longestSide = Math.max(modelSize.x, modelSize.z);
+              if (!longestSide || !modelSize.y) {
+                console.warn('DYSTY truck model has invalid dimensions; using fallback truck.');
+                return;
+              }
+
+              const normalizedScale = 11 / longestSide;
+              // Give the tractor and trailer a slightly taller, more substantial
+              // road presence without increasing the truck's length or width.
+              modelRoot.scale.set(normalizedScale, normalizedScale * 1.16, normalizedScale);
+              modelRoot.updateMatrixWorld(true);
+
+              bounds = new THREE.Box3().setFromObject(modelRoot);
+              const center = bounds.getCenter(new THREE.Vector3());
+              const normalizedSize = bounds.getSize(new THREE.Vector3());
+
+              modelRoot.position.x -= center.x;
+              modelRoot.position.z -= center.z;
+              modelRoot.position.y -= bounds.min.y;
+
+              // Preserve the source model's realistic materials and details.
+              modelRoot.traverse((node) => {
+                if (/^(wheel_|trailer_wheel_)/i.test(node.name)) {
+                  modelWheels.push(node);
+                }
+
+                if (node.isMesh) {
+                  node.castShadow = true;
+                  node.receiveShadow = true;
+                  if (node.material) {
+                    const materials = Array.isArray(node.material) ? node.material : [node.material];
+                    materials.forEach((material) => {
+                      if ('envMapIntensity' in material) material.envMapIntensity = 1.15;
+                    });
+                  }
+                }
+              });
+
+              // Keep the branding in the chassis group's coordinate space.
+              // The GLB root is rotated, so attaching these planes to modelRoot
+              // would rotate their offsets and place them away from the trailer.
+              const decalWidth = Math.min(normalizedSize.x * 0.42, 4.6);
+              const decalHeight = decalWidth / (4.4 / 1.35);
+              const brandingGroup = new THREE.Group();
+              const decalMaterial = new THREE.MeshBasicMaterial({
+                map: labelTex,
+                transparent: true,
+                depthWrite: false,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                side: THREE.DoubleSide
+              });
+
+              const nearSideDecal = new THREE.Mesh(
+                new THREE.PlaneGeometry(decalWidth, decalHeight),
+                decalMaterial
+              );
+              nearSideDecal.position.set(
+                -normalizedSize.x * 0.12,
+                normalizedSize.y * 0.62,
+                normalizedSize.z * 0.405 + 0.025
+              );
+              brandingGroup.add(nearSideDecal);
+
+              const farSideDecal = new THREE.Mesh(
+                new THREE.PlaneGeometry(decalWidth, decalHeight),
+                decalMaterial.clone()
+              );
+              farSideDecal.position.set(
+                -normalizedSize.x * 0.12,
+                normalizedSize.y * 0.62,
+                -normalizedSize.z * 0.405 - 0.025
+              );
+              farSideDecal.rotation.y = Math.PI;
+              brandingGroup.add(farSideDecal);
+
+              chassisGroup.add(modelRoot);
+              chassisGroup.add(brandingGroup);
+              fallbackGroup.visible = false;
+              detailedTruckLoaded = true;
+              console.info('DYSTY detailed semi-truck model loaded.');
+            },
+            undefined,
+            (error) => {
+              console.warn('DYSTY detailed truck model could not be loaded; using procedural fallback.', error);
+            }
+          );
+        } else {
+          console.warn('Three.js GLTFLoader is unavailable; using procedural fallback truck.');
+        }
 
         // Aerodynamic Navy Semi-Tractor Cab
         const cabBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.65, 2.05), navyCabMat);
         cabBase.position.set(3.15, 1.4, 0);
-        chassisGroup.add(cabBase);
+        fallbackGroup.add(cabBase);
 
         const aeroFairing = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.95, 2.02), orangeBrandMat);
         aeroFairing.position.set(2.8, 2.55, 0);
         aeroFairing.rotation.z = -0.22;
-        chassisGroup.add(aeroFairing);
+        fallbackGroup.add(aeroFairing);
 
         const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.85, 1.96), glassMat);
         windshield.position.set(3.92, 1.95, 0);
         windshield.rotation.z = -0.35;
-        chassisGroup.add(windshield);
+        fallbackGroup.add(windshield);
 
         const nose = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.05, 1.98), navyCabMat);
         nose.position.set(4.35, 1.15, 0);
-        chassisGroup.add(nose);
+        fallbackGroup.add(nose);
+
+        // Front bumper, grille and layered cab details add depth to the tractor.
+        const bumperMat = new THREE.MeshStandardMaterial({ color: 0x9aa8b8, metalness: 0.82, roughness: 0.28 });
+        const grilleMat = new THREE.MeshStandardMaterial({ color: 0x020914, metalness: 0.45, roughness: 0.42 });
+        const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 2.08), bumperMat);
+        frontBumper.position.set(4.96, 0.62, 0);
+        fallbackGroup.add(frontBumper);
+
+        const frontGrille = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.48, 0.78), grilleMat);
+        frontGrille.position.set(4.946, 1.12, 0);
+        fallbackGroup.add(frontGrille);
+
+        for (let i = 0; i < 5; i++) {
+          const grilleBar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.055, 0.025, 0.72),
+            bumperMat
+          );
+          grilleBar.position.set(4.975, 0.94 + i * 0.085, 0);
+          fallbackGroup.add(grilleBar);
+        }
+
+        // Door glass, side mirrors, handles and fuel tank make the cab less block-like.
+        const sideWindow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.58, 0.62, 0.035),
+          glassMat
+        );
+        sideWindow.position.set(3.35, 2.02, 1.035);
+        sideWindow.rotation.z = -0.22;
+        fallbackGroup.add(sideWindow);
+
+        const mirrorArm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.06, 0.48, 0.06),
+          bumperMat
+        );
+        mirrorArm.position.set(3.72, 2.0, 1.16);
+        fallbackGroup.add(mirrorArm);
+
+        const sideMirror = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.28, 0.12),
+          navyCabMat
+        );
+        sideMirror.position.set(3.72, 2.22, 1.19);
+        fallbackGroup.add(sideMirror);
+
+        const doorHandle = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.035, 0.025),
+          bumperMat
+        );
+        doorHandle.position.set(2.95, 1.72, 1.045);
+        fallbackGroup.add(doorHandle);
+
+        const fuelTank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.22, 0.92, 20),
+          bumperMat
+        );
+        fuelTank.rotation.z = Math.PI / 2;
+        fuelTank.position.set(2.15, 0.72, 1.04);
+        fallbackGroup.add(fuelTank);
+
+        // Trailer panel seams and reflective safety strips catch the studio lighting.
+        const trailerSeamMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd4df,
+          metalness: 0.25,
+          roughness: 0.48,
+        });
+        for (let i = 0; i < 10; i++) {
+          const seam = new THREE.Mesh(
+            new THREE.BoxGeometry(0.025, 2.48, 0.018),
+            trailerSeamMat
+          );
+          seam.position.set(-4.72 + i * 0.7, 1.85, 1.085);
+          fallbackGroup.add(seam);
+        }
+
+        const reflectiveStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(6.2, 0.055, 0.025),
+          new THREE.MeshBasicMaterial({ color: 0xf47721 })
+        );
+        reflectiveStrip.position.set(-1.55, 0.98, 1.105);
+        fallbackGroup.add(reflectiveStrip);
 
         // Illuminated LED Headlights + Volumetric Cones
         [-0.68, 0.68].forEach((zPos) => {
           const hl = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 0.42), headlightGlowMat);
           hl.position.set(4.93, 1.0, zPos);
-          chassisGroup.add(hl);
+          fallbackGroup.add(hl);
 
           const beamGeo = new THREE.ConeGeometry(0.75, 5.4, 24, 1, true);
           const beamMat = new THREE.MeshBasicMaterial({
@@ -196,7 +429,7 @@
           const beam = new THREE.Mesh(beamGeo, beamMat);
           beam.rotation.z = -Math.PI / 2;
           beam.position.set(7.55, 0.85, zPos);
-          chassisGroup.add(beam);
+          fallbackGroup.add(beam);
         });
 
         // Heavy-Duty Wheels
@@ -214,32 +447,41 @@
               new THREE.Mesh(tireGeo, tireMat),
               new THREE.Mesh(rimGeo, xPos > 0 ? orangeBrandMat : navyCabMat)
             );
-            truckGroup.add(wheelGroup);
+            fallbackGroup.add(wheelGroup);
             wheels.push(wheelGroup);
           });
         });
 
         // GSAP Entrance & Scroll Dispatch Animation
-        let prevTruckX = truckGroup.position.x;
+        let prevTruckX = truckGroup.position.x + chassisGroup.position.x;
         if (window.gsap && !reducedMotion) {
           const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
           tl.from('.hero-anim', { y: 26, opacity: 0, duration: 0.85, stagger: 0.1 })
-            .to(truckGroup.position, { x: targetHeroX, duration: 2.25, ease: 'power4.out' }, 0.1)
+            .to(chassisGroup.position, { x: 0, duration: 2.25, ease: 'power4.out' }, 0.1)
             .to(chassisGroup.rotation, { z: -0.028, duration: 0.42, ease: 'power2.in' }, 1.7)
             .to(chassisGroup.rotation, { z: 0.008, duration: 0.32, ease: 'power2.out' }, 2.12)
             .to(chassisGroup.rotation, { z: 0, duration: 0.4, ease: 'elastic.out(1, 0.5)' }, 2.44);
 
           if (window.ScrollTrigger) {
-            gsap.to(truckGroup.position, {
-              x: 24,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: '#home',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 0.85,
-              },
-            });
+            // The entrance animation owns the initial drive-in. The scroll
+            // animation starts from the parked position and only drives the
+            // truck out as the visitor scrolls through the hero section.
+            gsap.fromTo(
+              truckGroup.position,
+              { x: targetHeroX },
+              {
+                x: 24,
+                ease: 'none',
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: '#home',
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.85,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
           }
         }
 
@@ -253,9 +495,25 @@
 
         window.addEventListener('resize', () => {
           if (!container) return;
+          const compact = window.matchMedia('(max-width: 600px)').matches;
+          const tablet = window.matchMedia('(max-width: 860px)').matches;
+          const nextScale = compact ? 0.48 : tablet ? 0.68 : 1;
+          const nextHeroX = window.innerWidth >= 1080 ? 2.25 : (compact ? -0.2 : 0.25);
+
+          truckGroup.scale.setScalar(nextScale);
+          truckGroup.position.x = nextHeroX;
+
+          camera.fov = compact ? 48 : 40;
+          camera.position.set(
+            compact ? -2.2 : -4.3,
+            compact ? 3.8 : 3.0,
+            compact ? 15.5 : 11.4
+          );
+          camera.lookAt(compact ? 0.2 : 1.7, compact ? 1.15 : 1.3, 0);
           camera.aspect = container.clientWidth / container.clientHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(container.clientWidth, container.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.5 : 2));
         });
 
         const clock = new THREE.Clock();
@@ -263,10 +521,14 @@
           requestAnimationFrame(animateHero);
           const t = clock.getElapsedTime();
 
-          const dx = truckGroup.position.x - prevTruckX;
-          prevTruckX = truckGroup.position.x;
+          const currentTruckX = truckGroup.position.x + chassisGroup.position.x;
+          const dx = currentTruckX - prevTruckX;
+          prevTruckX = currentTruckX;
           wheels.forEach((w) => {
             w.rotation.z -= dx * 1.9 + 0.012;
+          });
+          modelWheels.forEach((wheel) => {
+            wheel.rotation.x -= dx * 3.2;
           });
 
           if (!reducedMotion) {

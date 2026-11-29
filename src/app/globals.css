@@ -1757,3 +1757,105 @@
 
 html { scroll-behavior: smooth; }
 body { margin: 0; }
+
+
+/* ==========================================================================
+   14. MOBILE POLISH — HERO TRUCK & CONTACT CARD CONTENT
+   ========================================================================== */
+.contact-info-card,
+.contact-info-card > div,
+.dispatch-form-card,
+.dispatch-form-header,
+.field-group {
+    min-width: 0;
+}
+
+.contact-card-value,
+.contact-card-link,
+.contact-card-label,
+.dispatch-form-subtitle {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.contact-info-card svg,
+.contact-section .btn svg {
+    display: block;
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    max-width: 100%;
+}
+
+.contact-info-card {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 760px;
+        min-height: max(760px, 100svh);
+    }
+
+    .hero-webgl-stage {
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .hero-headline {
+        font-size: clamp(2.55rem, 11vw, 3.65rem);
+        line-height: 1.02;
+    }
+
+    .hero-subcopy {
+        max-width: 100%;
+    }
+
+    .hero-tracker-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-tracker-form {
+        min-width: 0;
+    }
+
+    .hero-tracker-input {
+        width: 100%;
+        font-size: 0.76rem;
+    }
+
+    .hero-tracker-btn {
+        padding-inline: 0.85rem;
+        font-size: 0.7rem;
+    }
+
+    .contact-layout {
+        gap: 2rem;
+    }
+
+    .contact-info-card {
+        padding: 1.15rem;
+    }
+
+    .contact-card-link {
+        font-size: 0.78rem;
+    }
+
+    .dispatch-form-card {
+        padding: 1.25rem;
+    }
+
+    .dispatch-form-card .btn {
+        min-width: 0;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 860px) {
+    .hero {
+        min-height: 800px;
+    }
+}

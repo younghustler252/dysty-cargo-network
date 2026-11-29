@@ -1,14 +1,14 @@
 # DYSTY Cargo Network
 
-A Next.js App Router implementation of the DYSTY Cargo Network website, based on the supplied HTML design.
+A Next.js App Router website for DYSTY Cargo Network, based on the supplied original design.
 
 ## Stack
 
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - React 19
 - TypeScript
-- Global CSS (the original design system and responsive styles are preserved)
-- Three.js r128 and GSAP 3.12 loaded from their public CDNs for the original 3D and motion effects
+- Global CSS design system
+- Three.js r128 and GSAP 3.12 loaded from public CDNs for the 3D and motion effects
 
 ## Getting started
 
@@ -21,6 +21,44 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Project structure
+
+```text
+src/
+  app/
+    globals.css             # Global design tokens, layout and responsive styles
+    layout.tsx              # Root layout, metadata and font loading
+    page.tsx                # Home page route
+  components/
+    layout/
+      brand-logo.tsx        # Reusable DYSTY logo
+      site-header.tsx       # Desktop header and navigation
+      mobile-drawer.tsx     # Mobile navigation drawer
+      site-footer.tsx       # Footer and footer navigation
+    sections/
+      hero-section.tsx      # Hero, waybill entry and service shortcuts
+      services-section.tsx # Four service division cards
+      about-section.tsx     # Company profile and service pillars
+      coverage-section.tsx  # Freight corridor presentation and globe
+      contact-section.tsx   # Contact details and dispatch inquiry form
+    modals/
+      inquiry-modal.tsx     # Freight rate estimator and inquiry modal
+      waybill-modal.tsx     # Waybill status presentation modal
+    scripts/
+      dysty-scripts.tsx     # Client-side loader for legacy motion scripts
+    shared/
+      markup.tsx            # Temporary renderer for preserved original HTML
+    site-shell.tsx          # Page composition only
+public/js/dysty.js          # Existing interactions, estimator, tracking demo and 3D scenes
+docs/original-design.html  # Original supplied HTML reference
+```
+
+## Refactoring notes
+
+The page is now divided into named layout, section, modal, and script-loader components. The header and footer use a shared React `BrandLogo` component. The original design and its CSS class names are preserved.
+
+To reduce migration risk, the five large content sections and the two modal bodies still render their original HTML through the small `Markup` helper. This is an intentional intermediate step: each section now has a clear home, and those files can be converted from HTML strings to declarative JSX independently without changing the page composition. The legacy interactions remain in `public/js/dysty.js` for now.
+
 ## Useful scripts
 
 ```bash
@@ -31,36 +69,10 @@ npm run lint      # ESLint
 npm run typecheck # TypeScript check
 ```
 
-## Project structure
-
-```text
-src/
-  app/
-    globals.css   # original DYSTY styling and design tokens
-    layout.tsx    # root layout, metadata and font loading
-    page.tsx      # home page route
-  components/
-    site-shell.tsx # React components for the original site regions and client-side setup
-docs/
-  original-design.html # supplied standalone HTML retained as a reference
-public/
-  js/
-    dysty.js      # existing interactions, estimator, tracking demo and Three.js scenes
-```
-
 ## Important integration notes
 
-- To preserve the supplied design and its DOM-based interactions during the framework migration, the major page regions are currently rendered through React components using the original HTML fragments. This gives the project a working Next.js App Router foundation; the next refactor can turn each section and form into fully declarative JSX components.
-- The website's existing quote and contact forms currently show client-side confirmation only. They are not connected to an email service, CRM, or backend.
-- The waybill tracker currently uses demonstration records and a generic fallback. It is **not live shipment tracking** and must be connected to DYSTY's actual logistics/waybill provider before being presented as operational tracking.
-- The freight estimator uses the rates and rules in the supplied front-end script. Confirm these with DYSTY before publishing them as commercial quotes.
-- Three.js, GLTFLoader and GSAP are loaded from CDNs. The 3D experience therefore requires network access to those CDNs.
-- The supplied Unsplash image URLs are retained as remote image sources.
-
-## Before production
-
-1. Replace any placeholder contact details in the source design with verified company details.
-2. Connect quote and dispatch forms to a secure server-side endpoint.
-3. Integrate the real tracking provider and remove demonstration waybill responses.
-4. Validate freight pricing, coverage claims, and service descriptions with DYSTY.
-5. Consider self-hosting critical fonts, images, and animation libraries for reliability.
+- Quote and contact forms currently show client-side confirmation only. They are not connected to an email service, CRM, or backend.
+- The waybill tracker uses demonstration records and a generic fallback. It is not live shipment tracking.
+- Freight estimator rates and rules are frontend demonstration values and must be confirmed by DYSTY before commercial use.
+- Three.js, GLTFLoader and GSAP are loaded from CDNs, so the 3D experience requires network access to those CDNs.
+- Contact details in the design are placeholders and must be replaced with verified company details before launch.
