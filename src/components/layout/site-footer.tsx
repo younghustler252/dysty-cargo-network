@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { companyContact } from "@/config/company-contact";
 
 const navigation = [
     { label: "Home", href: "#home" },
@@ -54,22 +55,10 @@ export function SiteFooter() {
                     <div>
                         <h3 className="footer-heading">Dispatch &amp; Terminal</h3>
                         <ul className="footer-list">
-                            <li>
-                                Plot 14, Airport Road Cargo Corridor, Ikeja, Lagos, Nigeria{" "}
-                                <span
-                                    style={{
-                                        color: "var(--cargo-orange)",
-                                        fontFamily: "var(--font-mono)",
-                                        fontSize: "0.72rem"
-                                    }}
-                                >
-                                    [Placeholder]
-                                </span>
-                            </li>
-                            <li><a href="tel:+2348000000000">+234 (0) 800 000 0000</a></li>
-                            <li><a href="tel:+2348000000001">+234 (0) 800 000 0001</a></li>
-                            <li><a href="mailto:dispatch@dystycargo.com">dispatch@dystycargo.com</a></li>
-                            <li><a href="mailto:quotes@dystycargo.com">quotes@dystycargo.com</a></li>
+                            <li>{companyContact.address}</li>
+                            <li><a href={companyContact.phoneHref}>{companyContact.phone}</a></li>
+                            <li><a href={companyContact.whatsappHref} rel="noreferrer" target="_blank">WhatsApp</a></li>
+                            <li><a href={companyContact.emailHref}>{companyContact.email}</a></li>
                         </ul>
                     </div>
                 </div>
