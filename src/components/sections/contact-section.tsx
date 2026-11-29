@@ -1,4 +1,5 @@
 import { FallbackImage } from "@/components/ui/fallback-image";
+import { companyContact } from "@/config/company-contact";
 
 export function ContactSection() {
     return (
@@ -34,31 +35,26 @@ export function ContactSection() {
 
                         <div className="contact-info-card">
                             <div>
-                                <div className="contact-card-label">24/7 Dispatch Hotline</div>
-                                <a className="contact-card-link" href="tel:+2348000000000">+234 (0) 800 000 0000</a>
-                                <a className="contact-card-link" href="tel:+2348000000001">+234 (0) 800 000 0001</a>
+                                <div className="contact-card-label">Phone &amp; WhatsApp</div>
+                                <a className="contact-card-link" href={companyContact.phoneHref}>{companyContact.phone}</a>
+                                <a className="contact-card-link" href={companyContact.whatsappHref} rel="noreferrer" target="_blank">Chat on WhatsApp</a>
                             </div>
-                            <div><span className="placeholder-tag">[Placeholder — Update Phone]</span></div>
                         </div>
 
                         <div className="contact-info-card">
                             <div>
-                                <div className="contact-card-label">Cargo Desk &amp; Quotes Email</div>
-                                <a className="contact-card-link" href="mailto:dispatch@dystycargo.com">dispatch@dystycargo.com</a>
-                                <a className="contact-card-link" href="mailto:quotes@dystycargo.com">quotes@dystycargo.com</a>
+                                <div className="contact-card-label">Email</div>
+                                <a className="contact-card-link" href={companyContact.emailHref}>{companyContact.email}</a>
                             </div>
-                            <div><span className="placeholder-tag">[Placeholder — Update Email]</span></div>
                         </div>
 
                         <div className="contact-info-card">
                             <div>
-                                <div className="contact-card-label">Operating Hours</div>
-                                <p className="contact-card-value">Mon – Sat: 07:00 – 21:00 WAT</p>
-                                <p style={{ fontSize: "0.82rem", color: "rgba(255, 255, 255, 0.72)", marginTop: "0.25rem" }}>
-                                    24/7 Air &amp; Port Clearance Support
-                                </p>
+                                <div className="contact-card-label">Business Hours</div>
+                                {companyContact.businessHours.map((hours) => (
+                                    <p className="contact-card-value" key={hours}>{hours}</p>
+                                ))}
                             </div>
-                            <div><span className="placeholder-tag">[Placeholder — Confirm Hours]</span></div>
                         </div>
                     </div>
                 </div>
