@@ -28,9 +28,9 @@ const services = [
         number: "03",
         name: "DYSTY EXPRESS",
         category: "express",
-        image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=85",
+        image: "https://images.unsplash.com/photo-1684695747561-9372850cf165?auto=format&fit=crop&w=1200&q=85",
         fallback: "https://placehold.co/900x720/071F43/FFFFFF?text=DYSTY+EXPRESS",
-        alt: "Parcel sorting and express cargo handling",
+        alt: "Cardboard parcels moving along a conveyor belt inside a logistics warehouse",
         tagline: "Personal effects, parcels and door-to-door delivery.",
         description: "Personal effects and parcel shipping, with door-to-door delivery solutions for individuals and businesses."
     },
