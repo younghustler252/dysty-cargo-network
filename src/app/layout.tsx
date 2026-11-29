@@ -6,11 +6,11 @@ const siteUrl = "https://dynastyheirship.com";
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        default: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
+        default: "DYSTY Cargo Network | International Cargo & Logistics",
         template: "%s | DYSTY Cargo Network"
     },
     description:
-        "DYSTY Cargo Network connects international markets to African destinations through international air cargo, UK–Africa cargo services, Africa-wide distribution, freight forwarding, interstate road freight, and nationwide door-to-door delivery across Nigeria.",
+        "DYSTY Cargo Network is a multi-destination cargo and logistics company providing international air cargo, UK–Africa cargo services, Africa-wide distribution, freight forwarding, and nationwide delivery across Nigeria.",
     applicationName: "DYSTY Cargo Network",
     icons: {
         icon: "/icon.svg",
@@ -24,16 +24,16 @@ export const metadata: Metadata = {
         type: "website",
         url: siteUrl,
         siteName: "DYSTY Cargo Network",
-        title: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
+        title: "DYSTY Cargo Network | International Cargo & Logistics",
         description:
-            "International air cargo, UK–Africa cargo services, Africa-wide cargo distribution, freight forwarding, interstate road freight, and nationwide delivery across Nigeria.",
+            "International air cargo, UK–Africa cargo services, Africa-wide cargo distribution, freight forwarding, and nationwide delivery solutions across Nigeria.",
         locale: "en_NG"
     },
     twitter: {
         card: "summary",
         title: "DYSTY Cargo Network | Logistics & Freight Services in Nigeria",
         description:
-            "International air cargo, road freight, parcel dispatch, freight forwarding, and nationwide delivery solutions across Nigeria."
+            "International air cargo, UK–Africa cargo services, Africa-wide distribution, freight forwarding, interstate road freight, and nationwide delivery across Nigeria."
     },
     robots: {
         index: true,
