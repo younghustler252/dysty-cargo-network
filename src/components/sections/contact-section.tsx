@@ -25,12 +25,9 @@ export function ContactSection() {
                     <div className="contact-cards-grid">
                         <div className="contact-info-card">
                             <div>
-                                <div className="contact-card-label">Headquarters &amp; Cargo Terminal</div>
-                                <p className="contact-card-value">
-                                    Plot 14, Airport Road Cargo Corridor, Ikeja, Lagos, Nigeria
-                                </p>
+                                <div className="contact-card-label">Office Address</div>
+                                <p className="contact-card-value">{companyContact.address}</p>
                             </div>
-                            <div><span className="placeholder-tag">[Placeholder — Update Address]</span></div>
                         </div>
 
                         <div className="contact-info-card">
