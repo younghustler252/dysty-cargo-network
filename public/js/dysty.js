@@ -260,12 +260,12 @@
                 }
               });
 
-              // After the model's Y rotation, its long trailer axis is local X
-              // and its side faces are local Z. PlaneGeometry already lies in
-              // the XY plane, so it must NOT be rotated around Y: doing so turns
-              // the artwork toward the truck's front/rear instead of its side.
-              const decalWidth = Math.min(normalizedSize.x * 0.43, 4.9);
+              // Keep the branding in the chassis group's coordinate space.
+              // The GLB root is rotated, so attaching these planes to modelRoot
+              // would rotate their offsets and place them away from the trailer.
+              const decalWidth = Math.min(normalizedSize.x * 0.42, 4.6);
               const decalHeight = decalWidth / (4.4 / 1.35);
+              const brandingGroup = new THREE.Group();
               const decalMaterial = new THREE.MeshBasicMaterial({
                 map: labelTex,
                 transparent: true,
@@ -280,25 +280,26 @@
                 decalMaterial
               );
               nearSideDecal.position.set(
-                -normalizedSize.x * 0.14,
-                normalizedSize.y * 0.63,
-                normalizedSize.z / 2 + 0.035
+                -normalizedSize.x * 0.12,
+                normalizedSize.y * 0.62,
+                normalizedSize.z * 0.405 + 0.025
               );
-              modelRoot.add(nearSideDecal);
+              brandingGroup.add(nearSideDecal);
 
               const farSideDecal = new THREE.Mesh(
                 new THREE.PlaneGeometry(decalWidth, decalHeight),
                 decalMaterial.clone()
               );
               farSideDecal.position.set(
-                -normalizedSize.x * 0.14,
-                normalizedSize.y * 0.63,
-                -normalizedSize.z / 2 - 0.035
+                -normalizedSize.x * 0.12,
+                normalizedSize.y * 0.62,
+                -normalizedSize.z * 0.405 - 0.025
               );
               farSideDecal.rotation.y = Math.PI;
-              modelRoot.add(farSideDecal);
+              brandingGroup.add(farSideDecal);
 
               chassisGroup.add(modelRoot);
+              chassisGroup.add(brandingGroup);
               fallbackGroup.visible = false;
               detailedTruckLoaded = true;
               console.info('DYSTY detailed semi-truck model loaded.');
