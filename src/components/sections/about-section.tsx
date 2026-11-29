@@ -3,23 +3,23 @@ import { FallbackImage } from "@/components/ui/fallback-image";
 const pillars = [
     {
         number: "01",
-        title: "Air Freight",
-        description: "Scheduled international air cargo intake from global trade origins."
+        title: "International Connections",
+        description: "Connecting international markets to African destinations."
     },
     {
         number: "02",
-        title: "Freight Forwarding",
-        description: "Coordinated multi-modal routing, consolidation, and documentation handling."
+        title: "Cargo Distribution",
+        description: "Cross-border cargo distribution across African destinations."
     },
     {
         number: "03",
-        title: "Cross-Border Distribution",
-        description: "Structured regional freight movement into African commercial destinations."
+        title: "Nationwide Reach",
+        description: "Delivering cargo throughout Nigeria, including remote communities."
     },
     {
         number: "04",
-        title: "Nationwide Delivery",
-        description: "Direct door-to-door distribution and commercial haulage across Nigeria."
+        title: "Reliable Delivery",
+        description: "Moving cargo safely, efficiently, reliably, and seamlessly."
     }
 ];
 
@@ -36,13 +36,19 @@ export function AboutSection() {
                         <div className="about-accent-rule" />
                         <div className="about-copy">
                             <p>
-                                <strong>DYSTY Cargo Network</strong> is a multi-destination cargo and logistics company
+                                <strong>DYSTY CARGO NETWORK</strong> is a multi-destination cargo and logistics company
                                 providing international air cargo services, freight forwarding, cross-border cargo
                                 distribution, and nationwide delivery solutions.
                             </p>
                             <p>
-                                Our network is designed to connect international markets to African destinations and
-                                deliver cargo throughout Nigeria.
+                                With a network designed to connect international markets to African destinations and
+                                deliver cargo throughout Nigeria, DYSTY bridges the gap between global shipping and
+                                local accessibility.
+                            </p>
+                            <p>
+                                From international air cargo to interstate transportation and last-mile delivery to
+                                remote communities, our commitment is to move cargo safely, efficiently, reliably,
+                                and seamlessly to its destination.
                             </p>
                         </div>
                     </div>
@@ -67,6 +73,23 @@ export function AboutSection() {
                             <p className="pillar-desc">{pillar.description}</p>
                         </div>
                     ))}
+                </div>
+
+                <div className="about-pillars-bar reveal-section">
+                    <div className="pillar-cell">
+                        <span className="pillar-num">OUR MISSION</span>
+                        <h3 className="pillar-title">To connect international markets and local communities</h3>
+                        <p className="pillar-desc">
+                            Through reliable, accessible, and efficient cargo and logistics solutions.
+                        </p>
+                    </div>
+                    <div className="pillar-cell">
+                        <span className="pillar-num">OUR VISION</span>
+                        <h3 className="pillar-title">To become a trusted international cargo and logistics network</h3>
+                        <p className="pillar-desc">
+                            Recognized for connecting continents and delivering to every destination, regardless of distance.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
