@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-    <rect width="128" height="128" rx="22" fill="#071F43"/>
-    <g transform="translate(5 8) scale(.58)">
+    <rect width="128" height="128" rx="24" fill="#071F43"/>
+    <g transform="translate(11 42) scale(.55)">
         <rect x="34" y="21" width="52" height="6.5" rx="3.25" fill="#F47721"/>
         <rect x="14" y="32" width="68" height="6.5" rx="3.25" fill="#F47721"/>
         <rect x="28" y="43" width="46" height="6.5" rx="3.25" fill="#F47721"/>
